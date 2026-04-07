@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    
+    <!-- SEO Meta Etiketleri (Indexlenebilir) -->
+    <title>Emre Akın | Epin Girişimcisi & oyuns.com</title>
+    <meta name="description" content="Emre Akın’ın oyun ekosistemi projeleri ve oyuns.com epin platformu. Güvenilir, hızlı oyun içi satın alımların arkasındaki isim.">
+    <meta name="keywords" content="epin sitesi, vp satın al, pubg uc satın al, emre akın, dijital girişimcilik, oyun ekonomisi, oyuns.com güvenilir mi">
+    <meta name="author" content="Emre Akın">
+    
+    <!-- Canonical ve Robots ayarları (Tamamen Google dostu) -->
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        dark: '#09090b', /* Zinc 950 */
+                        card: '#18181b', /* Zinc 900 */
+                        accent: {
+                            start: '#6366f1', /* Indigo 500 */
+                            end: '#a855f7',   /* Purple 500 */
+                            light: '#e0e7ff'  /* Indigo 100 */
+                        }
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS for Premium Theme -->
+    <style>
+        body {
+            background-color: #09090b;
+            color: #fafafa;
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at 50% 0%, rgba(99, 102, 241, 0.05) 0%, transparent 50%);
+        }
+
+        /* Gradient Text Utilities */
+        .text-gradient {
+            background: linear-gradient(135deg, #6366f1, #a855f7);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .text-glow {
+            text-shadow: 0 0 30px rgba(168, 85, 247, 0.3);
+        }
+
+        /* Custom Scrollbar (Premium) */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #09090b; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3f3f46; 
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6366f1; 
+        }
+
+        /* Premium Glass Cards */
+        .glass-card {
+            background: rgba(24, 24, 27, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 1.5rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .glass-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(168, 85, 247, 0.3);
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.5), 0 0 20px rgba(99, 102, 241, 0.1);
+        }
+
+        /* Project Card Glow */
+        .project-card-glow {
+            position: relative;
+            border-radius: 2rem;
+            background: linear-gradient(rgba(24, 24, 27, 0.9), rgba(24, 24, 27, 0.9)) padding-box,
+                        linear-gradient(135deg, rgba(99, 102, 241, 0.5), rgba(168, 85, 247, 0.2)) border-box;
+            border: 1px solid transparent;
+        }
+
+        /* Scroll Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Premium Button */
+        .btn-premium {
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            border-radius: 9999px;
+            color: white;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px -5px rgba(168, 85, 247, 0.4);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        .btn-premium::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(135deg, #a855f7 0%, #6366f1 100%);
+            z-index: -1;
+            transition: opacity 0.3s ease;
+            opacity: 0;
+        }
+        .btn-premium:hover::before {
+            opacity: 1;
+        }
+        .btn-premium:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 25px -5px rgba(168, 85, 247, 0.6);
+        }
+
+        /* Accordion Custom Styling */
+        details > summary {
+            list-style: none;
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+    </style>
+</head>
+<body class="antialiased font-sans selection:bg-accent-start selection:text-white">
+
+    <!-- Ambient Background Effects -->
+    <div class="fixed inset-0 z-[-1] overflow-hidden pointer-events-none">
+        <div class="absolute top-[-10%] left-[-10%] w-[50vw] h-[50vw] rounded-full bg-accent-start opacity-10 blur-[120px] mix-blend-screen animate-blob"></div>
+        <div class="absolute bottom-[-20%] right-[-10%] w-[50vw] h-[50vw] rounded-full bg-accent-end opacity-10 blur-[120px] mix-blend-screen animate-blob" style="animation-delay: 3s;"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-300" id="navbar">
+        <div class="absolute inset-0 bg-dark/70 backdrop-blur-xl border-b border-white/5"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex items-center justify-between h-20">
+                <a href="#" class="font-display font-bold text-2xl tracking-tight text-white flex items-center gap-2">
+                    EMRE<span class="text-gradient">AKIN</span>
+                </a>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#hakkimda" class="text-sm font-medium text-gray-400 hover:text-white transition-colors">Hakkımda</a>
+                    <a href="#proje" class="text-sm font-medium text-gray-400 hover:text-white transition-colors">Platform</a>
+                    <a href="#sss" class="text-sm font-medium text-gray-400 hover:text-white transition-colors">S.S.S.</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center pt-20 px-4">
+        <div class="text-center max-w-4xl mx-auto z-10 reveal">
+            <!-- Profession Badge -->
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-accent-start/20 bg-accent-start/5 mb-8 backdrop-blur-md">
+                <span class="w-2 h-2 rounded-full bg-accent-start animate-pulse"></span>
+                <span class="text-xs md:text-sm font-medium tracking-wide text-accent-light">Sistem Aktif • 7/24 Teslimat</span>
+            </div>
+
+            <!-- Big Title -->
+            <h1 class="font-display text-6xl md:text-8xl lg:text-9xl font-bold tracking-tighter mb-4 text-glow">
+                Emre <span class="text-gradient">Akın</span>
+            </h1>
+
+            <!-- Subtext -->
+            <h2 class="text-xl md:text-3xl font-medium text-gray-300 mb-6">
+                Oyun Ekonomisi Uzmanı <span class="text-accent-start mx-2">/</span> E-Pin Girişimcisi
+            </h2>
+
+            <!-- Brand Message -->
+            <div class="inline-block mb-10">
+                <p class="text-lg md:text-xl text-gray-400 font-light px-4 border-l-2 border-accent-start py-1">
+                    "Oyuncular için güvenli dijital köprüler ve tam otomatik sistemler kurarım."
+                </p>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
+                <a href="#proje" class="btn-premium w-full sm:w-auto px-8 py-4 font-semibold text-lg tracking-wide">
+                    PROJEYİ İNCELE
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="hakkimda" class="py-24 px-4 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center reveal">
+                <div class="space-y-6">
+                    <div class="flex items-center gap-3 text-accent-start font-medium text-sm mb-2 uppercase tracking-widest">
+                        <span class="w-8 h-[1px] bg-accent-start"></span> Kurucu Profili
+                    </div>
+                    <h3 class="font-display text-4xl md:text-5xl font-bold">
+                        Oyunlara Yön Veren <br><span class="text-gradient">Dijital Zeka</span>
+                    </h3>
+                    <p class="text-gray-400 text-lg leading-relaxed font-light">
+                        Yıllardır oyun ekosisteminin içindeyim. Bir oyuncunun ne istediğini çok iyi biliyorum: <strong>Hız, Güven ve Uygun Fiyat.</strong> Girişimcilik vizyonumu tamamen bu üç temel üzerine inşa ettim.
+                    </p>
+                    <p class="text-gray-400 text-lg leading-relaxed font-light">
+                        Bugün binlerce kullanıcının saniyeler içinde oyun içi satın alım yapmasını sağlayan, arka planda devasa bir API ve güvenlik otomasyonu ile çalışan platformlar yönetiyorum.
+                    </p>
+                    
+                    <div class="flex gap-4 pt-4">
+                        <div class="p-6 rounded-2xl bg-card border border-white/5 flex-1 glass-card">
+                            <div class="text-4xl font-bold text-white mb-2 text-gradient">1</div>
+                            <div class="text-xs text-gray-400 uppercase tracking-wider font-medium">Dev Platform</div>
+                        </div>
+                        <div class="p-6 rounded-2xl bg-card border border-white/5 flex-1 glass-card">
+                            <div class="text-4xl font-bold text-white mb-2 text-gradient">100K+</div>
+                            <div class="text-xs text-gray-400 uppercase tracking-wider font-medium">Başarılı İşlem</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative">
+                    <!-- Profile Image Card (Premium Glass Style) -->
+                    <div class="aspect-square rounded-[2rem] p-2 relative group glass-card">
+                        <!-- Soft glow behind image -->
+                        <div class="absolute inset-0 bg-gradient-to-tr from-accent-start/20 to-accent-end/20 rounded-[2rem] blur-xl group-hover:blur-2xl transition-all duration-500"></div>
+
+                        <div class="w-full h-full relative z-10 rounded-[1.5rem] overflow-hidden bg-card">
+                            <img src="https://i.hizliresim.com/nfdbnof.jpeg" alt="Emre Akın" class="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 opacity-90 group-hover:opacity-100">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Section (EN KRİTİK ALAN - oyuns.com) -->
+    <section id="proje" class="py-24 px-4 relative">
+        <div class="max-w-7xl mx-auto relative z-10">
+            <div class="text-center mb-16 reveal">
+                <h2 class="font-display text-4xl md:text-5xl font-bold mb-4">Ana <span class="text-gradient">Operasyon</span></h2>
+                <p class="text-lg text-accent-light font-medium tracking-wide">E-Pin & Dijital Cüzdan Platformu</p>
+            </div>
+
+            <!-- oyunscom Highlight Card -->
+            <div class="reveal project-card-glow p-8 lg:p-12 mb-12 shadow-2xl shadow-accent-start/5 relative overflow-hidden">
+                
+                <!-- Inner background glow to make it pop more -->
+                <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-accent-start/10 rounded-full blur-[120px] pointer-events-none -translate-y-1/2 translate-x-1/3"></div>
+
+                <div class="flex flex-col lg:flex-row gap-12 items-center relative z-10">
+                    
+                    <div class="lg:w-1/2 space-y-6">
+                        
+                        <!-- Badges Row -->
+                        <div class="flex flex-wrap items-center gap-3 mb-2">
+                            <div class="inline-flex items-center gap-2 bg-emerald-500/10 text-emerald-400 px-4 py-1.5 rounded-full text-xs font-semibold border border-emerald-500/20">
+                                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Sistem Çevrimiçi
+                            </div>
+                            <!-- Instagram Badge -->
+                            <a href="https://instagram.com/oyunscom" target="_blank" class="inline-flex items-center gap-2 bg-pink-500/10 text-pink-400 hover:bg-pink-500/20 transition-colors px-4 py-1.5 rounded-full text-xs font-semibold border border-pink-500/20">
+                                <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                                @oyunscom
+                            </a>
+                        </div>
+                        
+                        <div class="mb-6 bg-white/5 p-6 rounded-2xl inline-block border border-white/10 backdrop-blur-md hover:bg-white/10 transition-colors">
+                            <img src="https://i.hizliresim.com/thrtw9v.png" alt="oyuns.com Logo" class="h-12 md:h-16 object-contain">
+                        </div>
+                        
+                        <p class="text-lg text-gray-300 leading-relaxed font-light">
+                            Türkiye'nin en dinamik ve yenilikçi <strong>oyun içi ürün, epin ve dijital bakiye</strong> platformu. Tam otomatik altyapımız, anlık teslimat garantimiz ve oyuncu dostu fiyat politikamızla binlerce oyuncunun ilk tercihidir.
+                        </p>
+
+                        <!-- Project Mini Stats Grid -->
+                        <div class="grid grid-cols-3 gap-4 py-6 border-y border-white/5">
+                            <div>
+                                <div class="text-2xl font-bold text-white mb-1">100K+</div>
+                                <div class="text-xs text-gray-400 font-medium uppercase tracking-wider">Kayıtlı Oyuncu</div>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-bold text-white mb-1">5sn</div>
+                                <div class="text-xs text-gray-400 font-medium uppercase tracking-wider">Ort. Teslimat</div>
+                            </div>
+                            <div>
+                                <div class="text-2xl font-bold text-white mb-1">7/24</div>
+                                <div class="text-xs text-gray-400 font-medium uppercase tracking-wider">Canlı Destek</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Features -->
+                        <ul class="space-y-4 text-gray-400 font-medium pt-2">
+                            <li class="flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-accent-start">⚡</div> 
+                                0-3 Saniye Arası Otomatik Teslimat
+                            </li>
+                            <li class="flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-accent-end">🛡️</div> 
+                                %100 Güvenli 3D Secure Ödeme Altyapısı
+                            </li>
+                            <li class="flex items-center gap-4">
+                                <div class="w-10 h-10 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-emerald-400">💎</div> 
+                                Sektördeki En Rekabetçi VP & UC Fiyatları
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="lg:w-1/2 w-full flex flex-col items-center justify-center space-y-8 relative z-10">
+                        <!-- Premium Abstract UI -->
+                        <div class="w-full max-w-md bg-card/80 backdrop-blur-xl border border-white/10 rounded-3xl p-6 shadow-2xl relative overflow-hidden">
+                            <!-- Subtle glass shine -->
+                            <div class="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent"></div>
+                            
+                            <!-- Header UI -->
+                            <div class="flex justify-between items-center mb-6 pb-4 border-b border-white/5">
+                                <span class="text-xs font-semibold text-gray-400 uppercase tracking-widest">Canlı Stok Durumu</span>
+                                <span class="flex h-2.5 w-2.5 relative">
+                                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                                  <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                                </span>
+                            </div>
+
+                            <!-- Products List -->
+                            <div class="space-y-3">
+                                <div class="w-full bg-white/5 border border-white/5 rounded-2xl p-4 flex items-center justify-between hover:bg-white/10 transition-colors group cursor-default">
+                                    <div class="flex items-center gap-4">
+                                        <div class="w-10 h-10 bg-gradient-to-br from-red-500/20 to-red-600/10 rounded-xl flex items-center justify-center text-red-500 font-bold">V</div>
+                                        <div>
+                                            <div class="text-sm font-semibold text-white">Valorant Points (VP)</div>
+                                            <div class="text-xs text-gray-500 mt-0.5">Anında Teslimat</div>
+                                        </div>
+                                    </div>
+                                    <div class="text-emerald-400 text-xs font-bold px-3 py-1 rounded-full bg-emerald-400/10">STOKTA</div>
+                                </div>
+
+                                <div class="w-full bg-white/5 border border-white/5 rounded-2xl p-4 flex items-center justify-between hover:bg-white/10 transition-colors group cursor-default">
+                                    <div class="flex items-center gap-4">
+                                        <div class="w-10 h-10 bg-gradient-to-br from-orange-500/20 to-orange-600/10 rounded-xl flex items-center justify-center text-orange-500 font-bold text-xs">UC</div>
+                                        <div>
+                                            <div class="text-sm font-semibold text-white">PUBG Mobile UC</div>
+                                            <div class="text-xs text-gray-500 mt-0.5">Global ID Yükleme</div>
+                                        </div>
+                                    </div>
+                                    <div class="text-emerald-400 text-xs font-bold px-3 py-1 rounded-full bg-emerald-400/10">STOKTA</div>
+                                </div>
+
+                                <div class="w-full bg-white/5 border border-white/5 rounded-2xl p-4 flex items-center justify-between hover:bg-white/10 transition-colors group cursor-default">
+                                    <div class="flex items-center gap-4">
+                                        <div class="w-10 h-10 bg-gradient-to-br from-blue-500/20 to-blue-600/10 rounded-xl flex items-center justify-center text-blue-500 font-bold text-lg">♨</div>
+                                        <div>
+                                            <div class="text-sm font-semibold text-white">Steam Cüzdan</div>
+                                            <div class="text-xs text-gray-500 mt-0.5">TR & Global Kodlar</div>
+                                        </div>
+                                    </div>
+                                    <div class="text-emerald-400 text-xs font-bold px-3 py-1 rounded-full bg-emerald-400/10">STOKTA</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Main CTA & Instagram Buttons Row -->
+                        <div class="w-full max-w-md flex flex-col sm:flex-row gap-4">
+                            <a href="https://oyuns.com" target="_blank" rel="noopener" class="btn-premium flex-1 inline-flex items-center justify-center py-4 font-semibold text-lg">
+                                SİTEYE GİT <span class="ml-2">→</span>
+                            </a>
+                            <a href="https://instagram.com/oyunscom" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full bg-white/5 border border-white/10 text-white font-semibold hover:bg-white/10 transition-colors group">
+                                <svg class="w-5 h-5 fill-current text-pink-500 group-hover:scale-110 transition-transform" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                                Instagram
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- FAQ Section (MERAK EDİLENLER) -->
+    <section id="sss" class="py-24 px-4 relative">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <div class="flex justify-center mb-4">
+                    <span class="px-4 py-1.5 rounded-full border border-accent-start/20 text-accent-light text-xs font-medium tracking-wide bg-accent-start/5 backdrop-blur-sm">Şeffaflık & Güven</span>
+                </div>
+                <h2 class="font-display text-4xl md:text-5xl font-bold mb-4">Merak <span class="text-gradient">Edilenler</span></h2>
+                <p class="text-gray-400 font-light">Aklınızdaki soru işaretlerini kaldıralım.</p>
+            </div>
+
+            <div class="space-y-4 reveal">
+                <!-- FAQ Item 1 -->
+                <details class="glass-card group [&_summary::-webkit-details-marker]:hidden" open>
+                    <summary class="flex items-center justify-between cursor-pointer p-6 font-semibold text-lg text-gray-200 list-none">
+                        <span class="flex items-center gap-3"><span class="text-accent-start">🛡️</span> oyuns.com üzerinden alışveriş yapmak güvenli mi?</span>
+                        <span class="transition group-open:rotate-180 text-accent-start">
+                            <svg fill="none" height="24" shape-rendering="geometricPrecision" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="24"><path d="M6 9l6 6 6-6"></path></svg>
+                        </span>
+                    </summary>
+                    <div class="px-6 pb-6 text-gray-400 leading-relaxed font-light">
+                        <strong>Kesinlikle %100 güvenlidir.</strong> Tüm işlemlerimiz resmi bayilikler ve yasal sağlayıcılar üzerinden gerçekleşir. Ödemeleriniz BDDK lisanslı ödeme kuruluşları tarafından <strong>3D Secure</strong> yöntemiyle güvence altına alınır. Kredi kartı bilgileriniz sistemimizde kesinlikle saklanmaz.
+                    </div>
+                </details>
+
+                <!-- FAQ Item 2 -->
+                <details class="glass-card group [&_summary::-webkit-details-marker]:hidden">
+                    <summary class="flex items-center justify-between cursor-pointer p-6 font-semibold text-lg text-gray-200 list-none">
+                        <span class="flex items-center gap-3"><span class="text-accent-start">⚡</span> Satın aldığım E-Pin veya bakiye ne zaman teslim edilir?</span>
+                        <span class="transition group-open:rotate-180 text-accent-start">
+                            <svg fill="none" height="24" shape-rendering="geometricPrecision" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="24"><path d="M6 9l6 6 6-6"></path></svg>
+                        </span>
+                    </summary>
+                    <div class="px-6 pb-6 text-gray-400 leading-relaxed font-light">
+                        Sistemimiz <strong>tamamen otomatiktir</strong>. Ödemeniz onaylandığı saniye, insan müdahalesi olmadan dijital kodunuz anında ekranda belirir ve kayıtlı e-posta adresinize gönderilir. Gecenin bir yarısı bile saniyeler içinde teslimat alırsınız.
+                    </div>
+                </details>
+
+                <!-- FAQ Item 3 -->
+                <details class="glass-card group [&_summary::-webkit-details-marker]:hidden">
+                    <summary class="flex items-center justify-between cursor-pointer p-6 font-semibold text-lg text-gray-200 list-none">
+                        <span class="flex items-center gap-3"><span class="text-accent-start">💰</span> Fiyatlarınız neden diğer sitelere göre daha uygun?</span>
+                        <span class="transition group-open:rotate-180 text-accent-start">
+                            <svg fill="none" height="24" shape-rendering="geometricPrecision" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="24"><path d="M6 9l6 6 6-6"></path></svg>
+                        </span>
+                    </summary>
+                    <div class="px-6 pb-6 text-gray-400 leading-relaxed font-light">
+                        Emre Akın olarak kurduğum sistemin en büyük avantajı güçlü tedarik ağıdır. Oyun yayıncıları (Riot Games, Tencent vb.) ile aradaki aracıları minimuma indirerek, toptan alım gücümüzü doğrudan son kullanıcıya yani oyunculara <strong>indirim olarak yansıtıyoruz.</strong>
+                    </div>
+                </details>
+
+                <!-- FAQ Item 4 -->
+                <details class="glass-card group [&_summary::-webkit-details-marker]:hidden">
+                    <summary class="flex items-center justify-between cursor-pointer p-6 font-semibold text-lg text-gray-200 list-none">
+                        <span class="flex items-center gap-3"><span class="text-accent-start">📞</span> Bir sorun yaşarsam kime ulaşacağım?</span>
+                        <span class="transition group-open:rotate-180 text-accent-start">
+                            <svg fill="none" height="24" shape-rendering="geometricPrecision" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" viewBox="0 0 24 24" width="24"><path d="M6 9l6 6 6-6"></path></svg>
+                        </span>
+                    </summary>
+                    <div class="px-6 pb-6 text-gray-400 leading-relaxed font-light">
+                        Müşteri memnuniyeti bizim için her şeydir. oyuns.com üzerinde bulunan <strong>Canlı Destek</strong> hattımız ve destek talebi sistemimiz sayesinde, uzman ekibimiz olası bir problemde anında yanınızdadır ve sorununuzu çözer.
+                    </div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer / Contact Section -->
+    <footer class="relative mt-10 pt-24 pb-12 border-t border-white/5 bg-card/30 overflow-hidden">
+        <!-- Glows -->
+        <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[70vw] h-60 bg-accent-start/10 blur-[120px] rounded-full pointer-events-none"></div>
+
+        <div class="max-w-4xl mx-auto px-4 text-center relative z-10 reveal">
+            <h2 class="font-display text-4xl md:text-5xl font-bold mb-8">
+                Hadi İletişime <span class="text-gradient">Geçelim.</span>
+            </h2>
+            
+            <!-- İletişim Formu -->
+            <form action="https://formspree.io/f/xreojyad" method="POST" class="text-left max-w-2xl mx-auto mb-16 p-6 sm:p-8 glass-card relative z-20">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-2 ml-1">Ad Soyad</label>
+                        <input type="text" name="name" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-accent-start focus:ring-1 focus:ring-accent-start transition-all" placeholder="Adınız">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-2 ml-1">E-posta</label>
+                        <input type="email" name="email" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-accent-start focus:ring-1 focus:ring-accent-start transition-all" placeholder="ornek@mail.com">
+                    </div>
+                </div>
+                <div class="mb-6">
+                    <label class="block text-sm font-medium text-gray-400 mb-2 ml-1">Konu</label>
+                    <input type="text" name="subject" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-accent-start focus:ring-1 focus:ring-accent-start transition-all" placeholder="Hangi konuda ulaşmak istiyorsunuz?">
+                </div>
+                <div class="mb-8">
+                    <label class="block text-sm font-medium text-gray-400 mb-2 ml-1">Mesaj</label>
+                    <textarea name="message" rows="4" required class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-600 focus:outline-none focus:border-accent-start focus:ring-1 focus:ring-accent-start transition-all resize-none" placeholder="Mesajınızı buraya yazın..."></textarea>
+                </div>
+                <button type="submit" class="btn-premium w-full py-4 font-semibold text-lg flex items-center justify-center gap-2">
+                    MESAJ GÖNDER
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                </button>
+            </form>
+
+            <div class="mb-12">
+                <a href="https://oyuns.com" target="_blank" class="btn-premium inline-block px-10 py-4 font-semibold text-lg">
+                    OYUNS.COM'U ZİYARET ET
+                </a>
+            </div>
+
+            <!-- Social & Contact Links -->
+            <div class="flex flex-wrap justify-center gap-6 mb-16">
+                <!-- Instagram -->
+                <a href="#" target="_blank" class="flex items-center justify-center w-12 h-12 rounded-full bg-white/5 border border-white/10 hover:bg-accent-start/20 hover:border-accent-start/50 hover:text-accent-light transition-all text-gray-400">
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+                </a>
+                <!-- X / Twitter -->
+                <a href="#" target="_blank" class="flex items-center justify-center w-12 h-12 rounded-full bg-white/5 border border-white/10 hover:bg-accent-start/20 hover:border-accent-start/50 hover:text-accent-light transition-all text-gray-400">
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                </a>
+                <!-- LinkedIn -->
+                <a href="#" target="_blank" class="flex items-center justify-center w-12 h-12 rounded-full bg-white/5 border border-white/10 hover:bg-accent-start/20 hover:border-accent-start/50 hover:text-accent-light transition-all text-gray-400">
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                </a>
+                <!-- Mail -->
+                <a href="mailto:iletisim@emreakin.com" class="flex items-center justify-center w-12 h-12 rounded-full bg-white/5 border border-white/10 hover:bg-accent-start/20 hover:border-accent-start/50 hover:text-accent-light transition-all text-gray-400">
+                    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M0 3v18h24v-18h-24zm21.518 2l-9.518 7.713-9.518-7.713h19.036zm-19.518 14v-11.817l10 8.104 10-8.104v11.817h-20z"/></svg>
+                </a>
+            </div>
+            
+            <p class="text-sm text-gray-500 font-light">
+                &copy; 2026 Emre Akın. Tüm hakları saklıdır.<br>
+                <span class="mt-2 inline-block text-gray-600">Güvenilir Dijital Ticaret Altyapısı</span>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Intersection Observer & Scroll Scripts -->
+    <script>
+        // Reveal Animations on Scroll
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealCallback = (entries, observer) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        };
+
+        const revealOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const revealObserver = new IntersectionObserver(revealCallback, revealOptions);
+        
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Navbar blur effect on scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('py-3');
+                navbar.classList.remove('py-0');
+            } else {
+                navbar.classList.add('py-0');
+                navbar.classList.remove('py-3');
+            }
+        });
+
+        // Trigger initial check
+        window.dispatchEvent(new Event('scroll'));
+        
+        // Auto-close other details when one opens (Accordion functionality)
+        const details = document.querySelectorAll("details");
+        details.forEach((targetDetail) => {
+            targetDetail.addEventListener("click", () => {
+                details.forEach((detail) => {
+                    if (detail !== targetDetail) {
+                        detail.removeAttribute("open");
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
